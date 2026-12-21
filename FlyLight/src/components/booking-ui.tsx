@@ -98,7 +98,11 @@ export function Header({
         <View style={styles.headerBack}>{left}</View>
       ) : backHref ? (
         <Link href={backHref} asChild>
-          <Pressable style={styles.headerBack} accessibilityRole="button">
+          <Pressable
+            style={styles.headerBack}
+            accessibilityRole="button"
+            accessibilityLabel="Retour"
+          >
             <Text style={styles.backGlyph}>‹</Text>
           </Pressable>
         </Link>
@@ -169,6 +173,7 @@ export function Field({
   inputStyle,
   right,
   leftIcon = false,
+  accessibilityLabel,
   ...props
 }: Omit<TextInputProps, "style"> & {
   label?: string;
@@ -186,6 +191,7 @@ export function Field({
           value={value}
           placeholder={placeholder}
           placeholderTextColor={palette.muted}
+          accessibilityLabel={accessibilityLabel ?? label ?? placeholder}
           style={[styles.fieldInput, inputStyle]}
           {...props}
         />
@@ -207,7 +213,12 @@ export function BottomTabs({ active }: { active: "book" | "trips" }) {
   return (
     <View style={styles.bottomTabs}>
       <Link href="/" asChild>
-        <Pressable style={styles.bottomTab}>
+        <Pressable
+          style={styles.bottomTab}
+          accessibilityRole="tab"
+          accessibilityLabel="Réserver"
+          accessibilityState={{ selected: active === "book" }}
+        >
           <Text style={[styles.bottomTabIcon, active === "book" && styles.selectedTab]}>✈</Text>
           <Text style={[styles.bottomTabText, active === "book" && styles.selectedTab]}>
             Réserver
@@ -215,7 +226,12 @@ export function BottomTabs({ active }: { active: "book" | "trips" }) {
         </Pressable>
       </Link>
       <Link href="/trips" asChild>
-        <Pressable style={styles.bottomTab}>
+        <Pressable
+          style={styles.bottomTab}
+          accessibilityRole="tab"
+          accessibilityLabel="Tickets"
+          accessibilityState={{ selected: active === "trips" }}
+        >
           <Text style={[styles.bottomTabIcon, active === "trips" && styles.selectedTab]}>▣</Text>
           <Text style={[styles.bottomTabText, active === "trips" && styles.selectedTab]}>
             Tickets

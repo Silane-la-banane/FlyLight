@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { fireEvent, render, waitFor } from "@testing-library/react-native";
-import { describe, expect, it, jest } from "@jest/globals";
+import { beforeEach, describe, expect, it, jest } from "@jest/globals";
 import { RegisterScreen } from "./auth-screens";
 
 const mockRegisterClient = jest.fn();
@@ -15,6 +15,38 @@ jest.mock("expo-router", () => ({
 }));
 
 describe("RegisterScreen", () => {
+  beforeEach(() => {
+    mockRegisterClient.mockClear();
+  });
+
+  it("rejects missing required fields without calling the registration API", async () => {
+    const { getByText } = await render(<RegisterScreen />);
+
+    await fireEvent.press(getByText("Créer mon compte"));
+
+    expect(
+      getByText("Le nom et l’adresse e-mail sont obligatoires."),
+    ).toBeTruthy();
+    expect(mockRegisterClient).not.toHaveBeenCalled();
+  });
+
+  it("rejects a password shorter than eight characters", async () => {
+    const { getByLabelText, getByText } = await render(<RegisterScreen />);
+    await fireEvent.changeText(getByLabelText("NOM"), "Voyageur");
+    await fireEvent.changeText(
+      getByLabelText("ADRESSE E-MAIL"),
+      "voyageur@example.fr",
+    );
+    await fireEvent.changeText(getByLabelText("MOT DE PASSE"), "short");
+
+    await fireEvent.press(getByText("Créer mon compte"));
+
+    expect(
+      getByText("Le mot de passe doit contenir entre 8 et 200 caractères."),
+    ).toBeTruthy();
+    expect(mockRegisterClient).not.toHaveBeenCalled();
+  });
+
   it("lets a user choose a past birth date from the calendar", async () => {
     const { getByRole, getByText } = await render(<RegisterScreen />);
     await fireEvent.press(

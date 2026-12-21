@@ -34,3 +34,5 @@ jobs:
         run: npm run lint
       - name: Check TypeScript types
         run: npm run typecheck
+      - name: Export web build
+        run: npx expo export --platform web
