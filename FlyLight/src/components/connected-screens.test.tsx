@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { fireEvent, render, waitFor } from "@testing-library/react-native";
-import { describe, expect, it, jest } from "@jest/globals";
+import { afterEach, beforeEach, describe, expect, it, jest } from "@jest/globals";
 import { router } from "expo-router";
 import { AirportDepartureScreen, HomeScreen } from "./connected-screens";
 
@@ -25,6 +25,14 @@ jest.mock("expo-router", () => ({
 }));
 
 describe("HomeScreen flight search", () => {
+  beforeEach(() => {
+    jest.useFakeTimers({ now: new Date("2026-12-01T12:00:00.000Z") });
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
   it("edits flight criteria from home and opens results", async () => {
     mockUseBooking.mockReturnValue({
       user: {
