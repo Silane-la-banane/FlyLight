@@ -1,1 +1,1 @@
-export { AirportArrivalScreen as default } from "@/components/booking-screens";
+export { AirportArrivalScreen as default } from "@/components/connected-screens";

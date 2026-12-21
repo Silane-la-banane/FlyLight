@@ -1,1 +1,1 @@
-export { PaymentSummaryScreen as default } from "@/components/booking-screens";
+export { PaymentSummaryScreen as default } from "@/components/connected-screens";

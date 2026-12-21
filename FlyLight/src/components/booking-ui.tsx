@@ -118,16 +118,19 @@ export function ActionButton({
   href,
   onPress,
   style,
+  disabled = false,
   variant = "primary",
 }: PropsWithChildren<{
   href?: Href;
   onPress?: PressableProps["onPress"];
   style?: ViewStyle;
+  disabled?: boolean;
   variant?: "primary" | "quiet" | "outline";
 }>) {
   const button = (
     <Pressable
       onPress={onPress}
+      disabled={disabled}
       style={StyleSheet.flatten([
         styles.actionButton,
         variant === "primary" && styles.actionPrimary,

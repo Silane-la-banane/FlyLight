@@ -54,3 +54,26 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## FlyLight API integration
+
+The client app connects to authentication, airport and flight search, seat selection, the server-side cart, Stripe PaymentSheet, ticket history/details, and profile management. A pending payment confirmation is retried at app startup and after network reconnection. Company and airport-employee flows are not included.
+
+- `EXPO_PUBLIC_API_BASE_URL` overrides the API base URL; it defaults to `https://api.flylights.space`.
+- `EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY` overrides the public Stripe test key fallback. Only a Stripe publishable key belongs in the app; never add a Stripe secret key.
+- The session token is stored with Expo SecureStore on iOS/Android. On web, it remains in memory only, and native Stripe payments are not available.
+- Stripe PaymentSheet uses native modules and requires an iOS/Android development or production build; it is not available in Expo Go.
+- Password reset is not wired yet: the API guide requires a reset-link base URL that has not been specified.
+
+Only use a staging API and test account for end-to-end testing that changes server data. The API guide currently documents only the production URL.
+
+Run the app checks with:
+
+```bash
+npm test -- --runInBand
+npx expo lint
+npx tsc --noEmit
+npx expo export --platform web
+npx expo export --platform android
+npx expo export --platform ios
+```

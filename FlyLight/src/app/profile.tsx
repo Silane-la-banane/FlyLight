@@ -1,1 +1,1 @@
-export { ProfileScreen as default } from "@/components/booking-screens";
+export { ProfileScreen as default } from "@/components/connected-screens";

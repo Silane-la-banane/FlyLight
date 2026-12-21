@@ -1,1 +1,1 @@
-export { TripsScreen as default } from "@/components/booking-screens";
+export { TripsScreen as default } from "@/components/connected-screens";

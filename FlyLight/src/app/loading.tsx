@@ -1,1 +1,1 @@
-export { LoadingScreen as default } from "@/components/booking-screens";
+export { LoadingScreen as default } from "@/components/connected-screens";

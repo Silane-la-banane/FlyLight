@@ -1,1 +1,1 @@
-export { ConfirmationScreen as default } from "@/components/booking-screens";
+export { ConfirmationScreen as default } from "@/components/connected-screens";

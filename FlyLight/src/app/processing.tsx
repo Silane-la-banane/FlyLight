@@ -1,1 +1,1 @@
-export { ProcessingScreen as default } from "@/components/booking-screens";
+export { ProcessingScreen as default } from "@/components/connected-screens";

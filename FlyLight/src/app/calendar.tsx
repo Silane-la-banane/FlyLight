@@ -1,1 +1,1 @@
-export { CalendarScreen as default } from "@/components/booking-screens";
+export { CalendarScreen as default } from "@/components/connected-screens";
