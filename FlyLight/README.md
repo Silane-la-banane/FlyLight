@@ -1,8 +1,25 @@
-# Welcome to your Expo app 👋
+# FlyLight
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+FlyLight est une application mobile de réservation de vols, développée avec
+React Native, Expo et TypeScript. Elle accompagne l'utilisateur depuis la
+recherche d'un voyage jusqu'au paiement et à la consultation de ses billets.
 
-## Get started
+## Fonctionnalités
+
+- Recherche d'un aéroport de départ et d'arrivée, avec choix de la date et des
+  options disponibles ;
+- sélection d'un vol et des sièges ;
+- inscription, connexion et gestion du profil ;
+- panier côté serveur et paiement sécurisé avec Stripe ;
+- historique des réservations, détails des billets et suivi des paiements ;
+- reprise automatique d'un paiement en attente au démarrage de l'application
+  ou après reconnexion réseau.
+
+Ce dépôt contient le client FlyLight. Les API d'authentification, de vols,
+de paiements et de gestion des réservations sont fournies par un service
+backend externe.
+
+## Démarrer le projet
 
 1. Install dependencies
 
