@@ -70,6 +70,18 @@ describe("API client", () => {
     });
   });
 
+  it("does not send an existing session token to public airport search", async () => {
+    const fetchMock = jest.spyOn(globalThis, "fetch").mockResolvedValue(
+      response(200, []),
+    );
+
+    await api.searchAirports("Paris");
+
+    expect(fetchMock.mock.calls[0]?.[1]?.headers).toEqual({
+      Accept: "application/json",
+    });
+  });
+
   it("does not expire a session for a rejected public login request", async () => {
     const expireSession = jest.fn();
     setUnauthorizedHandler(expireSession);
@@ -82,6 +94,22 @@ describe("API client", () => {
       message: "Identifiants invalides",
     });
     expect(expireSession).not.toHaveBeenCalled();
+  });
+
+  it("does not expose a session token in an API error message", async () => {
+    jest.spyOn(globalThis, "fetch").mockResolvedValue(
+      response(500, { erreur: "Échec après authorization bearer session-token" }),
+    );
+
+    await expect(api.me()).rejects.toMatchObject({
+      status: 500,
+    });
+    try {
+      await api.me();
+    } catch (error) {
+      expect(error).toBeInstanceOf(ApiError);
+      expect((error as Error).message).not.toContain("session-token");
+    }
   });
 
   it("expires protected sessions on 401 and surfaces the API message", async () => {

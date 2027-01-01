@@ -1,5 +1,14 @@
 # FlyLight
 
+[![Tests](https://github.com/Silane-la-banane/FlyLight/actions/workflows/tests.yml/badge.svg)](https://github.com/Silane-la-banane/FlyLight/actions/workflows/tests.yml)
+[![Code quality](https://github.com/Silane-la-banane/FlyLight/actions/workflows/code-quality.yml/badge.svg)](https://github.com/Silane-la-banane/FlyLight/actions/workflows/code-quality.yml)
+
+Documentation :
+- [Conception](docs/conception/enchainement-ecrans.md)
+- [Plan de tests](docs/tests/plan-de-tests.md)
+- [Déploiement mobile](docs/deploiement/mobile.md)
+- [CI/CD](docs/ci-cd.md)
+
 FlyLight est une application mobile de réservation de vols, développée avec
 React Native, Expo et TypeScript. Elle accompagne l'utilisateur depuis la
 recherche d'un voyage jusqu'au paiement et à la consultation de ses billets.

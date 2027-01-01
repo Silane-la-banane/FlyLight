@@ -1,0 +1,35 @@
+name: EAS preview build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    name: Build preview
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: FlyLight
+    steps:
+      - name: Verify Expo token
+        if: ${{ !secrets.EXPO_TOKEN }}
+        run: |
+          echo "::error::EXPO_TOKEN n'est pas configuré dans les secrets GitHub."
+          exit 1
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: FlyLight/package-lock.json
+      - name: Install EAS CLI and dependencies
+        run: npm ci
+      - name: Build preview
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx eas-cli@latest build --profile preview --platform all --non-interactive

@@ -31,4 +31,41 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Run tests
-        run: npm test -- --ci --runInBand
+        run: npm run test:coverage -- --ci --runInBand
+      - name: Publish coverage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: FlyLight/coverage/
+          if-no-files-found: error
+      - name: Add coverage to job summary
+        if: always()
+        run: |
+          if [ -f coverage/coverage-summary.json ]; then
+            node -e 'const c=require("./coverage/coverage-summary.json").total; const f=p=>`${p.pct}% (${p.covered}/${p.total})`; process.stdout.write(`### Couverture Jest\n\n| Mesure | Résultat |\n|---|---:|\n| Lignes | ${f(c.lines)} |\n| Fonctions | ${f(c.functions)} |\n| Branches | ${f(c.branches)} |\n| Statements | ${f(c.statements)} |\n`)' >> "$GITHUB_STEP_SUMMARY"
+          else
+            {
+              echo "### Couverture Jest"
+              echo ""
+              echo "Le résumé coverage-summary.json n'a pas été généré."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+  dependency-audit:
+    name: Production dependency audit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: FlyLight
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: FlyLight/package-lock.json
+      - name: Install production dependencies
+        run: npm ci --omit=dev
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high

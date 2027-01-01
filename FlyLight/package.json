@@ -37,6 +37,7 @@
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
     "jest-expo": "~58.0.16",
+    "playwright": "^1.66.1",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -47,13 +48,28 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "test": "jest",
+    "test:coverage": "jest --coverage",
+    "capture:ecrans": "node ./scripts/capture-ecrans.mjs",
     "typecheck": "tsc --noEmit"
   },
   "jest": {
     "preset": "jest-expo",
     "testMatch": [
       "**/*.test.[jt]s?(x)"
-    ]
+    ],
+    "coveragePathIgnorePatterns": [
+      "/node_modules/",
+      "animated-icon",
+      "web-badge"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 41,
+        "statements": 32,
+        "functions": 36,
+        "branches": 32
+      }
+    }
   },
   "private": true
 }
