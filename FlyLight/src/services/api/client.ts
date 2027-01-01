@@ -201,8 +201,13 @@ export const api = {
   },
 
   searchAirports(q: string, limit = 20) {
+    const query = q.trim();
+    if (query.length < 2) {
+      return Promise.resolve([]);
+    }
+    const cappedLimit = Math.min(Math.max(limit, 1), 20);
     return request<Airport[]>(
-      `/aeroports${queryString({ q, limit })}`,
+      `/public/aeroports${queryString({ q: query, limit: cappedLimit })}`,
       {},
       [],
       false,

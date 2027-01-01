@@ -77,9 +77,19 @@ describe("API client", () => {
 
     await api.searchAirports("Paris");
 
+    expect(fetchMock.mock.calls[0]?.[0]).toContain(
+      "/public/aeroports?q=Paris&limit=20",
+    );
     expect(fetchMock.mock.calls[0]?.[1]?.headers).toEqual({
       Accept: "application/json",
     });
+  });
+
+  it("does not request public airport search with fewer than two characters", async () => {
+    const fetchMock = jest.spyOn(globalThis, "fetch");
+
+    await expect(api.searchAirports("P", 20)).resolves.toEqual([]);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("does not expire a session for a rejected public login request", async () => {
