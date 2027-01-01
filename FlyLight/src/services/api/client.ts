@@ -116,7 +116,7 @@ async function request<T>(
     if (authenticated && response.status === 401 && accessToken) {
       unauthorizedHandler?.();
     }
-    const errorMessage =
+    let errorMessage =
       typeof body === "object" &&
       body !== null &&
       "erreur" in body &&
@@ -125,6 +125,11 @@ async function request<T>(
         : response.status >= 500
           ? "Une erreur est survenue. Réessayez plus tard."
           : `La requête a échoué (${response.status}).`;
+    if (accessToken) {
+      errorMessage = errorMessage
+        .split(accessToken)
+        .join("[token masqué]");
+    }
     throw new ApiError(errorMessage, response.status, body);
   }
 
@@ -198,6 +203,9 @@ export const api = {
   searchAirports(q: string, limit = 20) {
     return request<Airport[]>(
       `/aeroports${queryString({ q, limit })}`,
+      {},
+      [],
+      false,
     );
   },
 
